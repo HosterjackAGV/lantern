@@ -1,0 +1,71 @@
+/* Il guscio: stessi colori e stesso carattere dell'app (app/style.css). */
+@font-face { font-family: Archivo; src: url(fonts/archivo-latin.woff2) format("woff2"); font-weight: 300 800; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --tile: #f3f5f1; --plate: #ffffff; --ink: #15231f; --mute: #55655f; --rule: #d3dbd3; --iron: #1d4a3d; --on-iron: #ffffff; --yellow: #ffd21f; --ox: #8c2f23; --press: #e9eee8;
+  --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --tile: #101916; --plate: #1a2723; --ink: #eef2ec; --mute: #a3b4ad; --rule: #2e403a; --iron: #9ad4bf; --on-iron: #0e1a16; --yellow: #f7c81a; --ox: #f0a496; --press: #22322d; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--tile); color: var(--ink); font: 400 1.06rem/1.5 Archivo, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+:lang(zh) { line-height: 1.65; }
+h1, p, ol { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--iron); outline-offset: 2px; border-radius: 6px; }
+h1:focus { outline: none; }
+
+#ingresso { min-height: 100dvh; max-width: 30rem; margin: 0 auto; padding: calc(var(--st) + .8rem) calc(env(safe-area-inset-right, 0px) + 1.3rem) calc(var(--sb) + 1.4rem) calc(env(safe-area-inset-left, 0px) + 1.3rem); display: grid; grid-template-rows: auto 1fr auto; gap: 1.2rem; }
+/* dalla schermata Home di iPhone l'ora è bianca e sta sopra la pagina: le serve un fondo scuro */
+@media (display-mode: standalone) { body::before { content: ""; position: fixed; inset: 0 0 auto; height: var(--st); background: #1d4a3d; } }
+.lingue { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 -.6rem; }
+.lingue button { min-width: 48px; min-height: 48px; padding: 0 .7rem; border: 0; background: none; color: var(--mute); font-size: .95rem; }
+.lingue button[aria-pressed="true"] { color: var(--ink); font-weight: 650; box-shadow: inset 0 -4px 0 var(--yellow); }
+.corpo { align-self: center; display: grid; gap: .9rem; justify-items: start; min-width: 0; width: 100%; }
+/* durante la registrazione le tre fermate stanno ferme in alto */
+.passi { align-self: start; padding-top: clamp(.4rem, 9vh, 5rem); }
+.passi .tappe { margin-bottom: 1.1rem; }
+.corpo img { width: 84px; height: 84px; border-radius: 20px; }
+h1 { font-size: 1.85rem; line-height: 1.14; font-weight: 700; font-stretch: 108%; text-wrap: balance; overflow-wrap: anywhere; }
+:lang(zh) h1, h1:lang(zh) { line-height: 1.3; }
+.corpo p { max-width: 26rem; overflow-wrap: anywhere; }
+.piccolo { color: var(--mute); font-size: .95rem; }
+.avviso { color: var(--ox); font-weight: 600; }
+.avviso:empty { display: none; }
+.azioni, .fermo { display: grid; gap: .6rem; }
+/* si vede solo se dopo un po' la pagina è ancora vuota */
+#vuoto { position: fixed; inset: 40% 1.3rem auto; text-align: center; visibility: hidden; animation: vuoto 0s 9s forwards; }
+@keyframes vuoto { to { visibility: visible; } }
+.btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 60px; padding: .7rem 1rem; border: 1.5px solid var(--iron); border-radius: 10px; background: var(--iron); color: var(--on-iron); font-size: 1.14rem; font-weight: 650; line-height: 1.2; text-align: center; text-decoration: none; }
+.btn:active { opacity: .85; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn svg { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.btn.due { min-height: 52px; background: transparent; border-color: var(--rule); color: var(--ink); font-size: 1rem; font-weight: 600; }
+.btn.due:active { background: var(--press); opacity: 1; }
+
+/* il numero da confrontare, su una targa smaltata */
+.numero { justify-self: stretch; padding: 1.1rem .5rem 1rem; border: 2px solid var(--ink); border-radius: 5px; background: var(--plate); box-shadow: inset 0 0 0 4px var(--plate), inset 0 0 0 5px var(--ink); text-align: center; font-size: clamp(2.6rem, 14.5vw, 4.3rem); line-height: 1; font-weight: 700; font-stretch: 112%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.numero span + span { margin-left: .28em; }
+
+/* a che punto siamo: tre fermate */
+.tappe { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; position: relative; color: var(--mute); font-size: .86rem; text-align: center; line-height: 1.25; }
+.tappe::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 7px; height: 5px; background: var(--rule); }
+.tappe li { position: relative; }
+.tappe li::before { content: ""; display: block; width: 19px; height: 19px; margin: 0 auto .35rem; border-radius: 50%; border: 3px solid var(--rule); background: var(--tile); }
+.tappe .fatta::before { background: var(--yellow); border-color: var(--ink); }
+.tappe .ora { color: var(--ink); font-weight: 650; }
+.tappe .ora::before { border-color: var(--ink); background: var(--plate); }
+
+progress { appearance: none; -webkit-appearance: none; width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; background: var(--rule); }
+progress::-webkit-progress-bar { background: var(--rule); }
+progress::-webkit-progress-value { background: var(--iron); transition: width .2s; }
+progress::-moz-progress-bar { background: var(--iron); }
+.campo { display: grid; gap: .3rem; width: 100%; font-weight: 600; }
+.campo input { width: 100%; min-height: 58px; padding: .5rem .9rem; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--plate); font-size: 1.5rem; letter-spacing: .28em; font-variant-numeric: tabular-nums; }
+.pulsa { width: 14px; height: 14px; border-radius: 50%; background: var(--iron); }
+@media (prefers-reduced-motion: no-preference) { .pulsa { animation: pulsa 1.4s ease-in-out infinite; } @keyframes pulsa { 50% { opacity: .25; } } }
+@media (min-width: 700px) and (min-height: 560px) { #ingresso { align-content: center; grid-template-rows: auto auto auto; gap: 2rem; } }
